@@ -1,0 +1,6 @@
+# Upstream has no releases: pkgver is the date of the pinned commit
+[raspberrypi-utils]
+source = "github"
+github = "raspberrypi/utils"
+from_pattern = '\..*$'
+to_pattern = ''

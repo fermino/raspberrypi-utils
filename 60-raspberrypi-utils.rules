@@ -1,0 +1,5 @@
+# VideoCore mailbox, restricted per-service nodes only, as Raspberry Pi OS:
+# vcgencmd uses vcio_gencmd and rpi-fw-crypto vcio_crypto when present.
+# The raw /dev/vcio (vcmailbox, otpset: OTP writes, clocks, GPU memory) and
+# /dev/vcio_ab (rpi-eeprom-ab: EEPROM writes) stay root-only on purpose.
+KERNEL=="vcio_gencmd|vcio_crypto", GROUP="video", MODE="0660"

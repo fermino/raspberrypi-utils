@@ -1,0 +1,39 @@
+Install the private files of ovmerge and overlaycheck outside /usr/bin
+
+Upstream installs ovmerge_engine.py (a module imported by ovmerge and
+overlaycheck) and overlaycheck_exclusions.txt (data) into /usr/bin next to
+the scripts. They are moved to /usr/lib/raspberrypi-utils and
+/usr/share/raspberrypi-utils by the PKGBUILD; this points the scripts there.
+overlaycheck's own search for the engine still runs, and goes first.
+
+diff -ru a/overlaycheck/overlaycheck b/overlaycheck/overlaycheck
+--- a/overlaycheck/overlaycheck
++++ b/overlaycheck/overlaycheck
+@@ -53,6 +53,7 @@
+     return None
+ 
+ 
++sys.path.insert(0, '/usr/lib/raspberrypi-utils')  # Arch: ovmerge_engine.py
+ _engine_file = _find_file(['ovmerge_engine.py'])
+ if _engine_file:
+     sys.path.insert(0, os.path.dirname(_engine_file))
+@@ -1107,7 +1108,7 @@
+     dtc = os.path.join(kerndir, 'scripts/dtc/dtc')
+     dtc_opts = compute_dtc_opts(dtc, strict_dtc)
+ 
+-    exclusions_file = os.path.join(_HERE, 'overlaycheck_exclusions.txt')
++    exclusions_file = '/usr/share/raspberrypi-utils/overlaycheck_exclusions.txt'
+     ignore_missing, ignore_vestigial = parse_exclusions(exclusions_file, reporter)
+     documentation = {}
+ 
+diff -ru a/ovmerge/ovmerge b/ovmerge/ovmerge
+--- a/ovmerge/ovmerge
++++ b/ovmerge/ovmerge
+@@ -35,6 +35,7 @@
+ import re
+ import sys
+ 
++sys.path.insert(0, '/usr/lib/raspberrypi-utils')  # Arch: ovmerge_engine.py
+ from ovmerge_engine import (
+     S, OvMergeError, dtparse, dtdump, open_source_lines,
+     get_prop_string, get_child, get_prop, set_prop, add_label, resolve_label,

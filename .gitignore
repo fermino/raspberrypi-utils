@@ -1,0 +1,8 @@
+*
+
+!.gitignore
+!.nvchecker.toml
+!.SRCINFO
+!*.patch
+!60-raspberrypi-utils.rules
+!PKGBUILD
