@@ -1,6 +1,6 @@
 pkgbase = raspberrypi-utils
 	pkgdesc = Scripts and simple applications for the Raspberry Pi
-	pkgver = 20261215
+	pkgver = 20261222
 	pkgrel = 1
 	url = https://github.com/raspberrypi/utils
 	arch = aarch64

@@ -2,7 +2,7 @@
 
 pkgname=raspberrypi-utils
 _commit=0042bc493d71c86f15c502c3cf34a1e2bab62842
-pkgver=20261215
+pkgver=20261222
 pkgrel=1
 pkgdesc='Scripts and simple applications for the Raspberry Pi'
 arch=(aarch64 armv7h x86_64)
